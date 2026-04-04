@@ -65,11 +65,20 @@ export default function Home() {
         <h2 className="text-2xl font-bold text-center mb-12">Two modes. One app.</h2>
         <div className="grid md:grid-cols-2 gap-6">
           {/* Keep mode */}
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
+          <Link
+            href="/create"
+            className="group rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-all hover:-translate-y-1 hover:border-[var(--accent)]/40 hover:bg-[var(--surface-hover)]"
+          >
             <div className="w-10 h-10 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center mb-4">
               <Users size={20} className="text-[var(--accent-light)]" />
             </div>
-            <h3 className="text-lg font-semibold mb-2">Keep mode</h3>
+            <div className="flex items-center justify-between gap-3 mb-2">
+              <h3 className="text-lg font-semibold">Keep mode</h3>
+              <ArrowRight
+                size={18}
+                className="text-[var(--accent-light)] transition-transform group-hover:translate-x-1"
+              />
+            </div>
             <p className="text-sm text-[var(--muted)] mb-4 leading-relaxed">
               Maintain your existing crew across distance. AI polls everyone's
               availability across time zones via text, suggests the perfect
@@ -88,14 +97,23 @@ export default function Home() {
                 )
               )}
             </div>
-          </div>
+          </Link>
 
           {/* Build mode */}
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
+          <Link
+            href="/build"
+            className="group rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-all hover:-translate-y-1 hover:border-[var(--success)]/40 hover:bg-[var(--surface-hover)]"
+          >
             <div className="w-10 h-10 rounded-lg bg-[var(--success)]/10 flex items-center justify-center mb-4">
               <Repeat size={20} className="text-[var(--success)]" />
             </div>
-            <h3 className="text-lg font-semibold mb-2">Build mode</h3>
+            <div className="flex items-center justify-between gap-3 mb-2">
+              <h3 className="text-lg font-semibold">Build mode</h3>
+              <ArrowRight
+                size={18}
+                className="text-[var(--success)] transition-transform group-hover:translate-x-1"
+              />
+            </div>
             <p className="text-sm text-[var(--muted)] mb-4 leading-relaxed">
               You go to the gym alone. Cook dinner alone. Walk in the park
               alone. Not by choice — by default. Lodge turns your solo routines
@@ -114,7 +132,7 @@ export default function Home() {
                 )
               )}
             </div>
-          </div>
+          </Link>
         </div>
       </section>
 
